@@ -6,8 +6,21 @@ describe("shouldUseSecureCookies", () => {
     expect(shouldUseSecureCookies("http://localhost:3000", "production")).toBe(false);
   });
 
-  it("falls back to the environment", () => {
-    expect(shouldUseSecureCookies(undefined, "production")).toBe(true);
-    expect(shouldUseSecureCookies(undefined, "development")).toBe(false);
+  describe("without a base URL", () => {
+    // An explicit `undefined` falls back to process.env.BETTER_AUTH_URL, which CI sets.
+    const originalBaseUrl = process.env.BETTER_AUTH_URL;
+
+    beforeEach(() => {
+      delete process.env.BETTER_AUTH_URL;
+    });
+
+    afterEach(() => {
+      if (originalBaseUrl !== undefined) process.env.BETTER_AUTH_URL = originalBaseUrl;
+    });
+
+    it("falls back to NODE_ENV", () => {
+      expect(shouldUseSecureCookies(undefined, "production")).toBe(true);
+      expect(shouldUseSecureCookies(undefined, "development")).toBe(false);
+    });
   });
 });
