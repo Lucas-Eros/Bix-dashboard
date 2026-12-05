@@ -4,7 +4,7 @@ Dashboard financeiro para analisar saldos, receitas, despesas, transações pend
 de transações do conjunto `transactions.json`. Feito com **Next.js 16 (App Router) + TypeScript**,
 com login, filtros globais persistidos, gráficos e interface em **português e inglês**.
 
-> **Demo:** _adicione aqui a URL da Vercel depois do deploy._
+> **Demo:** https://dogfolio-delta.vercel.app
 >
 > **Credenciais de demonstração:** `demo@bix.dev` / `demo12345` (configuráveis por variável de ambiente).
 
@@ -315,7 +315,7 @@ O CI (`.github/workflows/ci.yml`) roda lint, Prettier, typecheck, testes e build
 ## English summary
 
 Financial dashboard for the `transactions.json` dataset, built with Next.js 16 (App Router),
-TypeScript and Recharts.
+TypeScript and Recharts. Live demo: https://dogfolio-delta.vercel.app
 
 - **Login** uses Better Auth with no database. A demo user is seeded in memory, and an encrypted
   (JWE) cookie session lasts 7 days and survives restarts. The proxy does an optimistic check and
