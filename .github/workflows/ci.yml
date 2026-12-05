@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, typecheck, test and build
+    runs-on: ubuntu-latest
+    env:
+      # Build/test-only values; real secrets live in the hosting provider.
+      BETTER_AUTH_SECRET: ci-only-secret-with-at-least-32-characters-0000
+      BETTER_AUTH_URL: http://localhost:3000
+      DEMO_USER_EMAIL: demo@bix.dev
+      DEMO_USER_PASSWORD: demo12345
+      DEMO_MODE: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test -- --ci --coverage
+      - run: npm run build
